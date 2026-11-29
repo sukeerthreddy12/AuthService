@@ -2,7 +2,7 @@
 
 This document is the **system map** for the Finance Tracker application. Individual services live in separate GitHub repos; this file explains how they fit together, what each repo owns, and where **Kong** sits.
 
-> Hub repo: [FinanceTrackerApplication](https://github.com/sukeerthreddy12/FinanceTrackerApplication) (auth service)
+> Hub repo: [AuthService](https://github.com/sukeerthreddy12/AuthService) (auth service)
 
 ---
 
@@ -22,11 +22,11 @@ Finance Tracker is a **microservices** expense app:
 
 | Repo | Role |
 |------|------|
-| [FinanceTrackerApplication](https://github.com/sukeerthreddy12/FinanceTrackerApplication) | **Auth** — signup, login, refresh, logout, JWT; publishes user events to Kafka |
-| [FinanceTrackerUserService](https://github.com/sukeerthreddy12/FinanceTrackerUserService) | **User** — profile create/update/get; consumes auth user events from Kafka |
-| [FinanceTrackerExpenseService](https://github.com/sukeerthreddy12/FinanceTrackerExpenseService) | **Expense** — persist and list expenses; consumes expense events from Kafka |
-| [FinanceTrackerDsService](https://github.com/sukeerthreddy12/FinanceTrackerDsService) | **DS** — NLP/LLM extraction of expenses from free text; publishes to Kafka |
-| [FinanceTrackerFrontend](https://github.com/sukeerthreddy12/FinanceTrackerFrontend) | **Web UI** — React/Vite app; calls Kong with `VITE_API_BASE_URL` |
+| [AuthService](https://github.com/sukeerthreddy12/AuthService) | **Auth** — signup, login, refresh, logout, JWT; publishes user events to Kafka |
+| [UserService](https://github.com/sukeerthreddy12/UserService) | **User** — profile create/update/get; consumes auth user events from Kafka |
+| [ExpenseService](https://github.com/sukeerthreddy12/ExpenseService) | **Expense** — persist and list expenses; consumes expense events from Kafka |
+| [dsService](https://github.com/sukeerthreddy12/dsService) | **DS** — NLP/LLM extraction of expenses from free text; publishes to Kafka |
+| [Finance-Tracker-application-FE](https://github.com/sukeerthreddy12/Finance-Tracker-application-FE) | **Web UI** — React/Vite app; calls Kong with `VITE_API_BASE_URL` |
 
 **Not a service repo (infra):** Kafka, MySQL, and Kong run in Docker. Local compose / Kong declarative config currently lives under the workspace `jars/` folder (`services.yaml`, `kong.yaml`) — deploy those with your Docker host, not inside an app repo.
 
@@ -37,7 +37,7 @@ Finance Tracker is a **microservices** expense app:
 ```mermaid
 flowchart LR
   subgraph Client
-    FE[FinanceTrackerFrontend]
+    FE[Finance-Tracker-application-FE]
   end
 
   subgraph Edge

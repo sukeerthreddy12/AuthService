@@ -51,7 +51,7 @@ Copy `.env.example` → `.env`. Never commit `.env`.
 
 ## Related repos
 
-- [User Service](https://github.com/sukeerthreddy12/FinanceTrackerUserService) — consumes `user_service` events
-- [Expense Service](https://github.com/sukeerthreddy12/FinanceTrackerExpenseService)
-- [DS Service](https://github.com/sukeerthreddy12/FinanceTrackerDsService)
-- [Frontend](https://github.com/sukeerthreddy12/FinanceTrackerFrontend)
+- [User Service](https://github.com/sukeerthreddy12/UserService) — consumes `user_service` events
+- [Expense Service](https://github.com/sukeerthreddy12/ExpenseService)
+- [DS Service](https://github.com/sukeerthreddy12/dsService)
+- [Frontend](https://github.com/sukeerthreddy12/Finance-Tracker-application-FE)
